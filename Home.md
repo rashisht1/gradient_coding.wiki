@@ -1,11 +1,15 @@
 ## Welcome to the gradient_coding wiki!
 
-This page contains installation and usage instructions for running the associated implementation on Amazon AWS.
+This page contains usage instructions for running the associated implementation on Amazon AWS. We use StarCluster to manage a cluster of AWS machines.
 
-### Installation Instructions
+### StarCluster setup Instructions
 
-* Install and configure StarCluster (http://star.mit.edu/cluster/)
-* For sample configurations, see ...
+* Install StarCluster (http://star.mit.edu/cluster/)
+* To configure StarCluster, add the following:
+** Key
+** ...
+* Add a desired cluster configuration. Here is a sample configuration we used:
+** ...
 
 
 ## Usage Instructions
