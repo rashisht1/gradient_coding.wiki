@@ -10,8 +10,8 @@ This page contains usage instructions for running the associated implementation 
     + AWS Security Keys in the fields `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. See [here](http://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html) for more details.
     + AWS User Id in the field `AWS_USER_ID`. See [here](http://docs.aws.amazon.com/general/latest/gr/acct-identifiers.html) for more details.
     + Generate an EC2 Key pair (see [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) for more details). Add the key location in the StarCluster config file, by defining a "key" for e.g.  
-        `[key myrandomkey]   
-        KEY_LOCATION = ~/myrandomlocation/myrandomkey.pem`
+        ```[key myrandomkey]   
+        KEY_LOCATION = ~/myrandomlocation/myrandomkey.pem```
 
 * Add a cluster configuration. Here is a sample configuration we used:
 
