@@ -6,7 +6,7 @@ This page contains usage instructions for running the associated implementation 
 
 * Install StarCluster (http://star.mit.edu/cluster/)
 * To configure StarCluster, add the following to the config file (found in `.starcluster` folder)# 
-+ Key ...
+    + Key ...
 * Add a cluster configuration. Here is a sample configuration we used:
 
 
