@@ -14,7 +14,7 @@ This page contains instructions for running the associated implementation on Ama
         [key myrandomkey]   
         KEY_LOCATION = ~/myrandomlocation/myrandomkey.pem
         ```
-    + Define plugins in the config file to add MPI and [mpi4py](http://pythonhosted.org/mpi4py/) to the EC2 cluster machines --- these are used in our implementation, and are not part of standard [AMIs](http://star.mit.edu/cluster/docs/0.93.3/manual/list_public_amis.html) provided by StarCluster.
+    + Define plugin templates in the config file to add MPI and [mpi4py](http://pythonhosted.org/mpi4py/) to the EC2 cluster machines --- these are used in our implementation, and are not part of standard [AMIs](http://star.mit.edu/cluster/docs/0.93.3/manual/list_public_amis.html) provided by StarCluster.
         ```
         [plugin mpich2]
         SETUP_CLASS = starcluster.plugins.mpich2.MPICH2Setup
@@ -23,13 +23,13 @@ This page contains instructions for running the associated implementation on Ama
         SETUP_CLASS = starcluster.plugins.pypkginstaller.PyPkgInstaller
         PACKAGES = mpi4py
         ```
-    + Define EBS volume(s) in the config file to attach to an EC2 cluster via NFS-share --- these may be used to store data. You will need the [volume id](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-describing-volumes.html) of the EBS volume to attach it.
+    + Define volume templates in the config file to attach an EBS volume to an EC2 cluster via NFS-share --- these may be used to store data. You will need the [volume id](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-describing-volumes.html) of the EBS volume to attach it.
         ```
         [volume mydata]
         VOLUME ID = vol-123123123123
         MOUNT_PATH = /mydatapath
         ```
-    + Define a cluster configuration in the config file to launch on EC2. Here is a sample configuration we used:
+    + Define cluster templates in the config file to launch a cluster on EC2. Here is a sample configuration we used:
         ```
         [cluster myclusterconf]
         KEYNAME = myrandomkey
@@ -47,10 +47,17 @@ This page contains instructions for running the associated implementation on Ama
         VOLUMES = mydata
         ```
     + Some EC2 instances can only be launched on a subnet. See [here](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Subnets.html) to create it. Also, SPOT_BID specifies a spot bid for [spot type instances](https://aws.amazon.com/ec2/spot/)
-* Once you have edited the config file and added a cluster condifguration (`myclusterconf` in the above example), you can launch an EC2 cluster as
+* Once you have edited the config file and added a cluster template (`myclusterconf` in the above example), you can launch an EC2 cluster as:
     ```
-    starcluster start -c myclusterconf
+    starcluster start -c myclusterconf mynewcluster
     ```
-
+* You may ssh to the Master node in your cluster as:
+    ```
+    starcluster sshmaster mynewcluster
+    ```
+* Finally, you may terminate your cluster as:
+    ```
+    starcluster terminate mynewcluster
+    ```
 
 ## Usage Instructions
