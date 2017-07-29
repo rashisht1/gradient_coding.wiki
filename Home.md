@@ -30,7 +30,7 @@ This page contains instructions for running the associated implementation on Ama
         MOUNT_PATH = /mydatapath
         ```
     + Define a cluster configuration in the config file to launch on EC2. Here is a sample configuration we used:
-        ````
+        ```
         [cluster myclusterconf]
         KEYNAME = myrandomkey
         CLUSTER_SIZE = 21
