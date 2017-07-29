@@ -61,3 +61,9 @@ This page contains instructions for running the associated implementation on Ama
     ```
 
 ## Usage Instructions
+* Launch an EC2 cluster using StarCluster.
+* Clone this repository into the Master node of your cluster
+* Specify the data path in the Makefile, or use make gen_data to generate an artificial dataset (of size specified in the Makefile)
+* Edit the learning rate schedules in ...
+* Specify the number of stragglers, and the total number of workers in the Makefile
+* Use make ... to run gradient descent in the Naive mode, Fractional Repetition mode, Cyclic Repetition mode, or Ignoring Stragglers mode respectively. 
