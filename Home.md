@@ -47,6 +47,10 @@ This page contains instructions for running the associated implementation on Ama
         VOLUMES = mydata
         ```
     + Some EC2 instances can only be launched on a subnet. See [here](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Subnets.html) to create it. Also, SPOT_BID specifies a spot bid for [spot type instances](https://aws.amazon.com/ec2/spot/)
+* Once you have edited the config file and added a cluster condifguration (`myclusterconf` in the above example), you can launch an EC2 cluster as
+```
+starcluster start -c myclusterconf
+```
 
 
 ## Usage Instructions
