@@ -63,7 +63,18 @@ This page contains instructions for running the associated implementation on Ama
 ## Usage Instructions
 * Launch an EC2 cluster using StarCluster.
 * Clone this repository into the Master node of your cluster
-* Specify the data path in the Makefile, or use make gen_data to generate an artificial dataset (of size specified in the Makefile)
-* Edit the learning rate schedules in ...
-* Specify the number of stragglers, and the total number of workers in the Makefile
-* Use make ... to run gradient descent in the Naive mode, Fractional Repetition mode, Cyclic Repetition mode, or Ignoring Stragglers mode respectively. 
+* Edit the Makefile as needed. Below are some pointers:
+    + Specify the folder containing data in the field `DATA_FOLDER`
+    + Specify the data set path and size in the fields `DATASET`, `N_ROWS` and `N_COLS`, and set 'IS_REAL' to 1.
+    + You may use `make arrange_real_data` to preprocess the data and break it into partitions (this may have to be re-written for your specific use case, but some examples are provided)
+    + To work with random data instead, use `make generate_random_data` to generate an artificial dataset (of size specified in the Makefile, in the fields `N_ROWS` and `N_COLS`) and set 'IS_REAL' to 0.
+    + Specify the total number of workers and the number of stragglers in the fields `N_PROCS` and `N_STRAGGLERS`, respectively.
+    + If using partial coding schemes (see paper for details), specify the no. of partitions each worker processes in `N_PARTITIONS`, and also set `PARTIAL_CODED` to 1 
+* Edit the number of iterations, regularization coefficient and learning rate schedules in the file `main.py` through the variables `num_itrs`, `alpha` and `learning_rate_schedule`, respectively.
+* Now, you can run (accelerated) gradient descent for various schemes as follows:
+    + `make naive` for the Naive (uncoded) scheme 
+    + `make avoidstragg` for the Ignoring Stragglers scheme
+    + `make cyccoded` for the Cyclic Repetition scheme 
+    + `make repcoded` for the Fractional Repetition scheme
+    + `make partialcyccoded` for the Partial Cyclic Repetition scheme
+    + `make partialrepcoded` for the Partial Fractional Repetition scheme
